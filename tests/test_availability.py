@@ -45,7 +45,8 @@ def _stub_modules():
         'homeassistant': mod('homeassistant'),
         'homeassistant.core': mod('homeassistant.core', HomeAssistant=object,
                                   callback=lambda f: f),
-        'homeassistant.helpers': mod('homeassistant.helpers'),
+        'homeassistant.helpers': mod('homeassistant.helpers',
+                                     device_registry=mod('homeassistant.helpers.device_registry')),
         'homeassistant.helpers.update_coordinator': mod(
             'homeassistant.helpers.update_coordinator',
             DataUpdateCoordinator=_DataUpdateCoordinator, UpdateFailed=_UpdateFailed,
@@ -53,6 +54,7 @@ def _stub_modules():
         'homeassistant.helpers.event': mod(
             'homeassistant.helpers.event',
             async_track_time_interval=lambda *a, **k: (lambda: None)),
+        'homeassistant.helpers.device_registry': mod('homeassistant.helpers.device_registry'),
         'homeassistant.helpers.entity_platform': mod(
             'homeassistant.helpers.entity_platform', AddEntitiesCallback=object),
         'homeassistant.components': mod('homeassistant.components'),

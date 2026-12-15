@@ -225,3 +225,10 @@ SI_LENGTH_CHANGE_CONFIRMATIONS = 3
 # ("wait for relay confirmation") start timing when the panel output is active.
 CONF_CONFIRMED_COMMAND_STATE = "confirmed_command_state"  # option (bool)
 DEFAULT_CONFIRMED_COMMAND_STATE = False
+
+# Thermostats: one device per ambient (named after it, linked to the panel)
+# instead of entities of the panel device ("Combivox Alarm <ambient>").
+# Changing it reloads the entry.
+CONF_CLIMA_SEPARATE_DEVICES = "clima_separate_devices"   # option (bool)
+DEFAULT_CLIMA_SEPARATE_DEVICES = False
+DATA_CLIMA_SEPARATE_DEVICES = "clima_separate_devices"   # hass.data key
