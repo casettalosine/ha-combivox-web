@@ -78,6 +78,8 @@ from .const import (
     DATA_CLIMA_COORDINATOR,
     CONF_UNAVAILABLE_AFTER,
     DEFAULT_UNAVAILABLE_AFTER,
+    CONF_CONFIRMED_COMMAND_STATE,
+    DEFAULT_CONFIRMED_COMMAND_STATE,
 )
 
 CONFIG_SCHEMA = vol.Schema({DOMAIN: vol.Schema({})}, extra=vol.ALLOW_EXTRA)
@@ -183,6 +185,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         unavailable_after=int(entry.options.get(CONF_UNAVAILABLE_AFTER, DEFAULT_UNAVAILABLE_AFTER)
                               or DEFAULT_UNAVAILABLE_AFTER),
     )
+    coordinator.confirmed_command_state = bool(
+        entry.options.get(CONF_CONFIRMED_COMMAND_STATE, DEFAULT_CONFIRMED_COMMAND_STATE))
 
     # Preload data
     await coordinator.async_config_entry_first_refresh()
@@ -561,6 +565,11 @@ async def options_update_listener(hass: HomeAssistant, config_entry: ConfigEntry
         if coord is not None and getattr(coord, "unavailable_after", None) != unavailable_after:
             _LOGGER.info("Unavailability timeout changed to %d seconds", unavailable_after)
             coord.unavailable_after = unavailable_after
+
+    # Confirmed command state: read by the switches at every command
+    if entry_data.get(DATA_COORDINATOR) is not None:
+        entry_data[DATA_COORDINATOR].confirmed_command_state = bool(
+            config_entry.options.get(CONF_CONFIRMED_COMMAND_STATE, DEFAULT_CONFIRMED_COMMAND_STATE))
 
     # Thermostat poll interval: applied live to the clima coordinator
     clima_coordinator = entry_data.get(DATA_CLIMA_COORDINATOR)
